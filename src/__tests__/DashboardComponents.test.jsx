@@ -1,0 +1,10 @@
+import { render, screen, fireEvent } from '@testing-library/react';
+import { StatCard } from '../components/StatCard';
+import { HabitForm } from '../components/HabitForm';
+import { HabitTable } from '../components/HabitTable';
+import { WeeklyMatrix } from '../components/WeeklyMatrix';
+const habit = {id:1,name:'Read',category:'Technical',target:'Daily',completed:false,streak:0,weeklyProgress:[false,false,false,false,false,false,false]};
+test('stat card displays metric', () => { render(<StatCard label="Total Routines" value={3}/>); expect(screen.getByText('Total Routines')).toBeInTheDocument(); expect(screen.getByText('3')).toBeInTheDocument(); });
+test('form submits selected values and clears name', () => { const add=jest.fn(); render(<HabitForm onAddHabit={add}/>); fireEvent.change(screen.getByLabelText('Routine Description'),{target:{value:'Read'}}); fireEvent.change(screen.getByLabelText('Category'),{target:{value:'Technical'}}); fireEvent.click(screen.getByRole('button',{name:'Add Routine'})); expect(add).toHaveBeenCalledWith('Read','Technical','Daily'); expect(screen.getByLabelText('Routine Description')).toHaveValue(''); });
+test('table sends complete and delete actions', () => { const toggle=jest.fn(), remove=jest.fn(); render(<HabitTable habits={[habit]} onToggle={toggle} onDelete={remove}/>); fireEvent.click(screen.getByRole('button',{name:'Complete'})); fireEvent.click(screen.getByRole('button',{name:'Delete Read'})); expect(toggle).toHaveBeenCalledWith(1); expect(remove).toHaveBeenCalledWith(1); });
+test('matrix exposes accessible checked state', () => { const toggle=jest.fn(); render(<WeeklyMatrix habits={[habit]} onToggleDay={toggle}/>); const button=screen.getByRole('button',{name:'Read Mon'}); expect(button).toHaveAttribute('aria-pressed','false'); fireEvent.click(button); expect(toggle).toHaveBeenCalledWith(1,0); });

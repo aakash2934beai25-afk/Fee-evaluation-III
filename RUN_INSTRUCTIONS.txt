@@ -1,0 +1,4 @@
+Extract all files. Open the folder containing package.json in VS Code.
+Run npm install, then npm run dev.
+Run npm test for tests, npm run build for production, npm run preview for preview.
+Read docs/IMPLEMENTATION_GUIDE.md for all syllabus feature locations.
